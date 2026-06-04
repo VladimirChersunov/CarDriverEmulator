@@ -1,0 +1,185 @@
+.game-shell {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.game-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.2rem 1.4rem;
+  pointer-events: none;
+}
+
+.brand-block,
+.header-hint,
+.overlay-hud,
+.credit-note {
+  position: relative;
+  z-index: 1;
+}
+
+.brand-block {
+  pointer-events: auto;
+}
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.78rem;
+  color: var(--accent-soft);
+}
+
+.brand-block h1 {
+  margin: 0;
+  font-size: clamp(1.4rem, 2vw, 2rem);
+  line-height: 1;
+}
+
+.credit-note {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  pointer-events: auto;
+}
+
+.credit-note a {
+  color: #ffd7a9;
+  text-decoration: none;
+}
+
+.credit-note a:hover {
+  text-decoration: underline;
+}
+
+.header-hint {
+  display: flex;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  pointer-events: auto;
+}
+
+.header-hint span {
+  padding: 0.65rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(7, 15, 27, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  color: var(--text-main);
+  font-size: 0.84rem;
+  letter-spacing: 0.04em;
+}
+
+.scene-panel {
+  height: 100vh;
+  width: 100%;
+  cursor: grab;
+}
+
+.scene-panel:active {
+  cursor: grabbing;
+}
+
+.overlay-hud {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.2rem 1.4rem 1.4rem;
+}
+
+.feature-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.feature-list div {
+  background: linear-gradient(180deg, rgba(10, 19, 35, 0.84), rgba(10, 19, 35, 0.58));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1.25rem;
+  padding: 1.1rem 1.2rem;
+  box-shadow: 0 24px 60px rgba(2, 6, 14, 0.28);
+  backdrop-filter: blur(12px);
+}
+
+.feature-list span {
+  display: block;
+  margin-bottom: 0.55rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  color: var(--accent-soft);
+}
+
+.feature-list strong {
+  display: block;
+  font-size: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.feature-list p {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.scene-panel canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hud-credit {
+  max-width: 42rem;
+  padding: 0.85rem 1rem;
+  border-radius: 1rem;
+  background: rgba(7, 15, 27, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+}
+
+@media (max-width: 1080px) {
+  .feature-list {
+    grid-template-columns: 1fr;
+  }
+
+  .game-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .header-hint {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 720px) {
+  .game-header,
+  .overlay-hud {
+    padding-inline: 0.9rem;
+  }
+
+  .feature-list div,
+  .hud-credit,
+  .header-hint span {
+    border-radius: 1rem;
+  }
+
+  .header-hint {
+    gap: 0.5rem;
+  }
+}
